@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Two (鋤大弟) — Test Suite</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a241b;
+      color: #f4f3ec;
+      margin: 0;
+      padding: 24px;
+    }
+    h1 { color: #f4d87c; margin-top: 0; }
+    .summary {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .summary.pass { background: #14532d; border: 1px solid #34d399; color: #d1fae5; }
+    .summary.fail { background: #7f1d1d; border: 1px solid #f87171; color: #fee2e2; }
+    ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    li {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid #34d399;
+    }
+    li.fail { border-left-color: #f87171; }
+    .err { color: #fca5a5; margin-top: 4px; font-family: monospace; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>鋤大弟 · Big Two Engine &amp; Coach Test Suite</h1>
+  <div id="summary" class="summary">Running tests…</div>
+  <ul id="results"></ul>
+
+  <script type="module">
+    import { runAllTests } from './engine.test.js';
+
+    const results = runAllTests();
+    const passed = results.filter((r) => r.passed).length;
+    const failed = results.length - passed;
+
+    const summaryEl = document.getElementById('summary');
+    summaryEl.textContent = `${passed} / ${results.length} tests passed` + (failed ? ` (${failed} failed)` : ' — ALL GREEN!');
+    summaryEl.className = `summary ${failed === 0 ? 'pass' : 'fail'}`;
+
+    const list = document.getElementById('results');
+    for (const r of results) {
+      const li = document.createElement('li');
+      li.className = r.passed ? 'pass' : 'fail';
+      li.innerHTML = `${r.passed ? '✅' : '❌'} <strong>${r.name}</strong>${
+        r.error ? `<div class="err">${r.error}</div>` : ''
+      }`;
+      list.appendChild(li);
+    }
+  </script>
+</body>
+</html>

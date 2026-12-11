@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>鋤大弟 · Big Two — Hong Kong Card Game</title>
+  <meta name="description" content="Play Hong Kong Big Two (鋤大弟) against 3 AI opponents with interactive legal-move guides and strategic round hints." />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/cards.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="./assets/icons/icon.svg" alt="" width="34" height="34" />
+        <div class="brand-text">
+          <h1 id="app-title">Big Two · 鋤大弟</h1>
+          <div class="brand-sub" id="app-subtitle">Hong Kong Rules · 1 vs 3 AI</div>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <span class="meta-pill" id="match-pill">Game #1</span>
+        <span class="meta-pill" id="trick-pill">Trick #1</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Game controls">
+        <button type="button" class="btn btn-sm btn-coach" id="btn-toggle-coach">Coach Hints</button>
+        <button type="button" class="btn btn-sm" id="btn-lang">繁體中文</button>
+        <button type="button" class="btn btn-sm" id="btn-rules">Rules</button>
+        <button type="button" class="btn btn-sm" id="btn-settings">Settings</button>
+        <button type="button" class="btn btn-sm" id="btn-new-game">New Match</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-install" hidden>Install App</button>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Felt Tabletop -->
+      <section class="table-arena" aria-label="Big Two Table">
+        <!-- Mobile compact opponent strip -->
+        <div class="mobile-opponents-bar" id="mobile-opponents-bar"></div>
+
+        <!-- North Seat (Desktop) -->
+        <div class="seat-north-row" id="seat-north"></div>
+
+        <!-- Middle Row: West | Center Trick | East -->
+        <div class="table-middle">
+          <div class="seat-side" id="seat-west"></div>
+
+          <div class="center-felt">
+            <div class="table-status-banner" id="table-status-banner" aria-live="polite"></div>
+            <div class="table-play-label" id="table-play-label"></div>
+            <div class="trick-cards-stage" id="trick-cards-stage"></div>
+          </div>
+
+          <div class="seat-side" id="seat-east"></div>
+        </div>
+
+        <!-- Human Player Hand & Controls (South) -->
+        <div class="player-zone">
+          <div class="selection-pill" id="selection-pill" role="status" aria-live="polite"></div>
+
+          <div class="hand-tray">
+            <div class="hand-cards" id="human-hand" role="group" aria-label="Your cards"></div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btn-play" disabled>Play Selected</button>
+            <button type="button" class="btn btn-secondary" id="btn-pass" disabled>Pass</button>
+            <button type="button" class="btn btn-sm" id="btn-clear" disabled>Clear</button>
+            <button type="button" class="btn btn-sm" id="btn-sort">Sort: Rank</button>
+            <button type="button" class="btn btn-sm btn-coach" id="btn-coach-inline">Coach Hints</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Round Coach & Hint Sidebar / Mobile Bottom Sheet -->
+      <aside class="coach-panel" id="coach-panel" aria-label="Round Coach and Hints">
+        <div class="coach-header">
+          <h2 id="coach-title">Round Coach &amp; Hints</h2>
+          <button type="button" class="btn btn-sm coach-close-mobile" id="btn-coach-close-mobile">✕</button>
+        </div>
+        <div class="coach-body" id="coach-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Screen Reader Announcements -->
+  <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Rules Modal -->
+  <dialog class="game-dialog" id="dialog-rules">
+    <div class="dialog-header">
+      <h2 id="rules-dialog-title">Hong Kong Big Two Rules</h2>
+      <button type="button" class="btn btn-sm" data-close-dialog>✕</button>
+    </div>
+    <div class="dialog-body" id="rules-dialog-body"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-primary" data-close-dialog id="rules-close-btn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Settings Modal -->
+  <dialog class="game-dialog" id="dialog-settings">
+    <div class="dialog-header">
+      <h2 id="settings-dialog-title">Settings</h2>
+      <button type="button" class="btn btn-sm" data-close-dialog>✕</button>
+    </div>
+    <div class="dialog-body" id="settings-dialog-body"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" id="btn-reset-scores">Reset Scores</button>
+      <button type="button" class="btn btn-primary" data-close-dialog id="settings-close-btn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Round End / Scoreboard Modal -->
+  <dialog class="game-dialog" id="dialog-round-end">
+    <div class="dialog-header">
+      <h2 id="round-end-title">Match Complete!</h2>
+      <button type="button" class="btn btn-sm" data-close-dialog>✕</button>
+    </div>
+    <div class="dialog-body" id="round-end-body"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog id="round-end-close-btn">Close</button>
+      <button type="button" class="btn btn-primary" id="btn-play-again">Deal Next Match</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

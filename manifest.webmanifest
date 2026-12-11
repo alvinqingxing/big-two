@@ -1,0 +1,32 @@
+{
+  "name": "鋤大弟 · Big Two (Hong Kong)",
+  "short_name": "鋤大弟 Big Two",
+  "description": "Play Hong Kong Big Two (鋤大弟) against 3 AI opponents with interactive legal-move guides and strategic round hints.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b2b20",
+  "theme_color": "#0f3d2e",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

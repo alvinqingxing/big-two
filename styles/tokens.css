@@ -1,0 +1,101 @@
+/* Design tokens: Modern Hong Kong Emerald Parlor & Ivory Card Palette */
+
+:root {
+  /* Felt & Surfaces */
+  --felt-center: #14533e;
+  --felt-mid: #0e3d2d;
+  --felt-edge: #072219;
+  --surface-glass: rgba(8, 28, 21, 0.76);
+  --surface-panel: #0c2c21;
+  --surface-panel-elevated: #11382a;
+  --surface-border: rgba(212, 175, 55, 0.24);
+  --surface-border-strong: rgba(212, 175, 55, 0.55);
+
+  /* Gold & Accent */
+  --gold-bright: #f4d87c;
+  --gold-main: #d4af37;
+  --gold-dim: #9e7e1f;
+  --jade-glow: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+
+  /* Typography */
+  --text-primary: #f6f4ec;
+  --text-secondary: #c5d6cc;
+  --text-muted: #88a495;
+  --font-sans: 'Inter', 'Segoe UI', 'PingFang HK', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif;
+  --font-serif: 'Georgia', 'Noto Serif TC', serif;
+
+  /* Playing Cards */
+  --card-bg: #fffdf7;
+  --card-bg-hover: #ffffff;
+  --card-border: #d9d1bc;
+  --card-red: #c62828;
+  --card-black: #18212b;
+  --card-blue: #1565c0;
+  --card-green: #1b7a43;
+  --card-back-a: #7c1d26;
+  --card-back-b: #531118;
+
+  /* Card Sizing */
+  --card-w: clamp(58px, 6.2vw, 84px);
+  --card-h: calc(var(--card-w) * 1.42);
+  --card-radius: 10px;
+  --table-card-w: clamp(54px, 5.2vw, 76px);
+  --table-card-h: calc(var(--table-card-w) * 1.42);
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.36);
+  --shadow-card-lifted: 0 14px 26px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--gold-bright);
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.42);
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--felt-edge);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

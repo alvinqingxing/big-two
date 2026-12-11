@@ -1,0 +1,261 @@
+/* Playing Card Visuals, Fanned Human Hand, Highlight & Play Animations */
+
+.hand-tray {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 22px 12px 6px;
+  min-height: calc(var(--card-h) + 34px);
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+}
+
+.hand-cards {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+/* Base Playing Card */
+.playing-card {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow-card);
+  color: var(--card-black);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px 6px;
+  user-select: none;
+  flex-shrink: 0;
+  transition:
+    transform 0.18s var(--ease-spring),
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    filter 0.18s ease;
+}
+
+/* Overlap cards neatly in human hand */
+.hand-cards .playing-card {
+  margin-left: calc(var(--card-w) * -0.34);
+}
+
+.hand-cards .playing-card:first-child {
+  margin-left: 0;
+}
+
+.hand-cards .playing-card:hover {
+  transform: translateY(-10px);
+  background: var(--card-bg-hover);
+  z-index: 12;
+}
+
+.hand-cards .playing-card.is-selected {
+  transform: translateY(-20px);
+  box-shadow: var(--shadow-card-lifted);
+  border-color: var(--gold-bright);
+  z-index: 15;
+}
+
+.hand-cards .playing-card.is-selected:hover {
+  transform: translateY(-24px);
+}
+
+/* Coach Preview Glow */
+.hand-cards .playing-card.is-hint-glow {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.85), 0 10px 24px rgba(16, 185, 129, 0.45);
+  transform: translateY(-14px);
+  z-index: 16;
+}
+
+.hand-cards .playing-card.is-selected.is-hint-glow {
+  transform: translateY(-22px);
+}
+
+.hand-cards .playing-card.is-disabled {
+  cursor: default;
+}
+
+/* Card Corner & Center Pips */
+.card-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  width: fit-content;
+}
+
+.card-corner-bottom {
+  align-self: flex-end;
+  transform: rotate(180deg);
+}
+
+.card-rank {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.55vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.card-suit-small {
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  margin-top: 1px;
+}
+
+.card-center-pip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Special subtle badge for 3♦ and 2♠ */
+.playing-card.is-starter::after {
+  content: '★';
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 0.65rem;
+  color: var(--gold-dim);
+}
+
+/* Suit Colors (Classic 2-Color Default) */
+.playing-card[data-suit='D'],
+.playing-card[data-suit='H'] {
+  color: var(--card-red);
+}
+
+.playing-card[data-suit='C'],
+.playing-card[data-suit='S'] {
+  color: var(--card-black);
+}
+
+/* Optional 4-Color Deck Mode */
+body.four-color .playing-card[data-suit='D'] {
+  color: var(--card-blue);
+}
+
+body.four-color .playing-card[data-suit='C'] {
+  color: var(--card-green);
+}
+
+/* Center Table Played Cards */
+.table-cards-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cardSlideIn 0.26s var(--ease-spring);
+}
+
+.table-cards-group .playing-card {
+  width: var(--table-card-w);
+  height: var(--table-card-h);
+  margin-left: -16px;
+  cursor: default;
+}
+
+.table-cards-group .playing-card:first-child {
+  margin-left: 0;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mini Card Back Fan for Opponents */
+.card-back-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  margin-top: 6px;
+}
+
+.mini-card-back {
+  width: 24px;
+  height: 34px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--card-back-a),
+      var(--card-back-a) 3px,
+      var(--card-back-b) 3px,
+      var(--card-back-b) 6px
+    );
+  border: 1.5px solid #f0e6cc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  margin-left: -15px;
+}
+
+.mini-card-back:first-child {
+  margin-left: 0;
+}
+
+/* Inline Card Pill (used inside Coach Hint panel & logs) */
+.inline-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #fffdf7;
+  border: 1px solid #d9d1bc;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--card-black);
+}
+
+.inline-card-chip[data-suit='D'],
+.inline-card-chip[data-suit='H'] {
+  color: var(--card-red);
+}
+
+body.four-color .inline-card-chip[data-suit='D'] {
+  color: var(--card-blue);
+}
+
+body.four-color .inline-card-chip[data-suit='C'] {
+  color: var(--card-green);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --card-w: clamp(50px, 12.8vw, 66px);
+    --table-card-w: clamp(48px, 12vw, 62px);
+  }
+
+  .hand-tray {
+    justify-content: flex-start;
+    padding: 20px 8px 6px;
+  }
+
+  .hand-cards {
+    margin: 0 auto;
+  }
+
+  .hand-cards .playing-card {
+    margin-left: calc(var(--card-w) * -0.42);
+  }
+}
