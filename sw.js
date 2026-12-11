@@ -1,8 +1,7 @@
-const CACHE_NAME = 'big-two-hk-v4';
+const CACHE_NAME = 'big-two-hk-v5';
 
 const APP_SHELL = [
   './',
-  './index.html',
   './manifest.webmanifest',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
@@ -29,6 +28,16 @@ const APP_SHELL = [
   './src/ui/dialogs.js',
   './src/ui/sound.js',
 ];
+
+function cleanResponse(response) {
+  if (!response || !response.redirected) return response;
+  const headers = new Headers(response.headers);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -57,11 +66,33 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Navigation requests: serve the non-redirected root shell (fixes Cloudflare 307 on /index.html)
+  if (event.request.mode === 'navigate') {
+    const isRootApp = url.pathname === '/' || url.pathname === '/index.html';
+    if (isRootApp) {
+      event.respondWith(
+        fetch('./', { cache: 'no-cache' })
+          .then((response) => {
+            const safe = cleanResponse(response);
+            if (safe && safe.status === 200 && safe.type === 'basic') {
+              const clone = safe.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put('./', clone));
+            }
+            return safe;
+          })
+          .catch(() => caches.match('./').then(cleanResponse))
+      );
+      return;
+    }
+    return;
+  }
+
+  // Static assets: cache-first, never serving or caching redirected responses
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
+      if (cached && !cached.redirected) return cached;
       return fetch(event.request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
+        if (response && response.status === 200 && response.type === 'basic' && !response.redirected) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
