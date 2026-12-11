@@ -175,19 +175,33 @@ export function renderTable({
   const handContainer = document.getElementById('human-hand');
   handContainer.innerHTML = '';
 
-  for (const card of sortedHand) {
-    const isSelected = selectedCardIds.has(card.id);
-    const isHighlighted = highlightedCardIds.has(card.id);
-    handContainer.appendChild(
-      createCardElement(card, {
-        interactive: true,
-        selected: isSelected,
-        highlighted: isHighlighted,
-        starterCardId: rs.startingCardId,
-        onToggle: onToggleCard,
-        lang,
-      })
-    );
+  const rows =
+    sortedHand.length > 7
+      ? [
+          sortedHand.slice(0, Math.ceil(sortedHand.length / 2)),
+          sortedHand.slice(Math.ceil(sortedHand.length / 2)),
+        ]
+      : [sortedHand];
+
+  for (const rowCards of rows) {
+    if (rowCards.length === 0) continue;
+    const rowEl = document.createElement('div');
+    rowEl.className = 'hand-row';
+    for (const card of rowCards) {
+      const isSelected = selectedCardIds.has(card.id);
+      const isHighlighted = highlightedCardIds.has(card.id);
+      rowEl.appendChild(
+        createCardElement(card, {
+          interactive: true,
+          selected: isSelected,
+          highlighted: isHighlighted,
+          starterCardId: rs.startingCardId,
+          onToggle: onToggleCard,
+          lang,
+        })
+      );
+    }
+    handContainer.appendChild(rowEl);
   }
 
   // Validate current selection

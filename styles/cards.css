@@ -14,9 +14,21 @@
 
 .hand-cards {
   display: flex;
+  flex-direction: row;
   align-items: flex-end;
   justify-content: center;
   padding: 0 10px;
+  max-width: 100%;
+}
+
+.hand-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hand-row + .hand-row {
+  margin-left: calc(var(--card-w) * -0.34);
 }
 
 /* Base Playing Card */
@@ -51,10 +63,16 @@
   margin-left: 0;
 }
 
-.hand-cards .playing-card:hover {
-  transform: translateY(-10px);
-  background: var(--card-bg-hover);
-  z-index: 12;
+@media (hover: hover) and (pointer: fine) {
+  .hand-cards .playing-card:hover {
+    transform: translateY(-10px);
+    background: var(--card-bg-hover);
+    z-index: 12;
+  }
+
+  .hand-cards .playing-card.is-selected:hover {
+    transform: translateY(-24px);
+  }
 }
 
 .hand-cards .playing-card.is-selected {
@@ -62,10 +80,6 @@
   box-shadow: var(--shadow-card-lifted);
   border-color: var(--gold-bright);
   z-index: 15;
-}
-
-.hand-cards .playing-card.is-selected:hover {
-  transform: translateY(-24px);
 }
 
 /* Coach Preview Glow */
@@ -243,19 +257,98 @@ body.four-color .inline-card-chip[data-suit='C'] {
 @media (max-width: 860px) {
   :root {
     --card-w: clamp(50px, 12.8vw, 66px);
-    --table-card-w: clamp(48px, 12vw, 62px);
+    --table-card-w: clamp(46px, 12.2vw, 60px);
   }
 
   .hand-tray {
-    justify-content: flex-start;
-    padding: 20px 8px 6px;
+    justify-content: center;
+    padding: 16px 4px 4px;
+    min-height: calc(var(--card-h) + 22px);
+    overflow-x: hidden;
   }
 
   .hand-cards {
     margin: 0 auto;
+    padding: 0 4px;
   }
 
   .hand-cards .playing-card {
-    margin-left: calc(var(--card-w) * -0.42);
+    margin-left: calc(var(--card-w) * -0.36);
+  }
+
+  .hand-row + .hand-row {
+    margin-left: calc(var(--card-w) * -0.36);
+  }
+
+  .table-cards-group .playing-card {
+    margin-left: -14px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --card-w: clamp(44px, 14.2vw, 58px);
+    --table-card-w: clamp(44px, 12.5vw, 56px);
+    --card-radius: 8px;
+  }
+
+  .hand-tray {
+    padding: 14px 2px 4px;
+    min-height: calc(var(--card-h) + 18px);
+    overflow: visible;
+  }
+
+  .hand-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .hand-row {
+    max-width: 100%;
+  }
+
+  .hand-row + .hand-row {
+    margin-left: 0;
+  }
+
+  .hand-cards .playing-card {
+    margin-left: calc(var(--card-w) * -0.15);
+    padding: 4px 4px;
+  }
+
+  .hand-row .playing-card:first-child {
+    margin-left: 0;
+  }
+
+  .hand-cards .playing-card.is-selected {
+    transform: translateY(-13px);
+  }
+
+  .hand-cards .playing-card.is-hint-glow {
+    transform: translateY(-10px);
+  }
+
+  .hand-cards .playing-card.is-selected.is-hint-glow {
+    transform: translateY(-14px);
+  }
+
+  .card-rank {
+    font-size: clamp(0.88rem, 3.6vw, 1.08rem);
+  }
+
+  .card-suit-small {
+    font-size: clamp(0.74rem, 3vw, 0.9rem);
+  }
+
+  .card-center-pip {
+    font-size: clamp(1.35rem, 5.6vw, 1.85rem);
+  }
+
+  .table-cards-group .playing-card {
+    margin-left: -12px;
+    padding: 4px 4px;
   }
 }

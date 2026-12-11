@@ -117,6 +117,10 @@ function renderStaticChrome() {
   workspace.classList.toggle('coach-collapsed', !coachOpenDesktop);
   const coachPanel = document.getElementById('coach-panel');
   coachPanel.classList.toggle('mobile-open', coachOpenMobile);
+  const coachBackdrop = document.getElementById('coach-backdrop');
+  if (coachBackdrop) {
+    coachBackdrop.hidden = !coachOpenMobile;
+  }
 }
 
 function recomputeAdviceIfHumanTurn() {
@@ -369,6 +373,14 @@ function wireControls() {
     coachOpenMobile = false;
     renderAll();
   });
+
+  const coachBackdrop = document.getElementById('coach-backdrop');
+  if (coachBackdrop) {
+    coachBackdrop.addEventListener('click', () => {
+      coachOpenMobile = false;
+      renderAll();
+    });
+  }
 
   document.getElementById('btn-lang').addEventListener('click', () => {
     updatePrefs({ lang: prefs.lang === 'en' ? 'zh-HK' : 'en' });

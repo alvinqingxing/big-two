@@ -85,10 +85,12 @@
 /* Tabletop Arena */
 .table-arena {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   padding: 14px 18px 16px;
   gap: 10px;
   position: relative;
+  min-width: 0;
   min-height: calc(100dvh - 58px);
 }
 
@@ -154,12 +156,16 @@
   background: rgba(8, 28, 21, 0.72);
   border: 1px solid var(--surface-border);
   max-width: 100%;
+  line-height: 1.35;
+  overflow-wrap: break-word;
 }
 
 .table-play-label {
   font-size: 0.8rem;
   color: var(--text-secondary);
   min-height: 1.2em;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .trick-cards-stage {
@@ -187,6 +193,8 @@
   position: relative;
   z-index: 5;
   padding-top: 4px;
+  min-width: 0;
+  width: 100%;
 }
 
 .selection-pill {
@@ -197,7 +205,10 @@
   font-weight: 600;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
+  max-width: 100%;
   background: rgba(6, 24, 17, 0.8);
   border: 1px solid var(--surface-border);
   color: var(--text-secondary);
@@ -265,6 +276,11 @@
   flex: 1;
 }
 
+/* Mobile Coach Backdrop (hidden on desktop) */
+.coach-backdrop {
+  display: none;
+}
+
 /* Mobile Compact Opponent Strip (hidden on desktop) */
 .mobile-opponents-bar {
   display: none;
@@ -292,21 +308,77 @@
   }
 
   .topbar {
-    padding: 8px 12px;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    row-gap: 6px;
+    column-gap: 8px;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+  }
+
+  .brand-text h1 {
+    font-size: 0.92rem;
+    white-space: nowrap;
   }
 
   .brand-sub {
     display: none;
   }
 
+  .topbar-meta {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topbar-meta::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+
+  .topbar-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Coach Hints is already in the thumb-friendly bottom action bar on mobile */
+  #btn-toggle-coach {
+    display: none;
+  }
+
   .table-arena {
-    padding: 10px 10px 14px;
-    min-height: calc(100dvh - 54px);
+    padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+    gap: 8px;
+    min-height: 0;
+    flex: 1;
   }
 
   .table-arena::before {
     inset: 4px;
-    border-radius: 18px;
+    border-radius: 16px;
   }
 
   .seat-north-row,
@@ -320,16 +392,57 @@
     gap: 6px;
     position: relative;
     z-index: 2;
+    min-width: 0;
+    width: 100%;
   }
 
   .table-middle {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 170px;
+    min-height: 0;
+    min-width: 0;
   }
 
   .center-felt {
-    min-height: 165px;
-    padding: 12px;
+    min-height: 132px;
+    padding: 10px 10px;
+    gap: 6px;
+    border-radius: 16px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .table-status-banner {
+    font-size: 0.8rem;
+    padding: 5px 11px;
+    border-radius: 12px;
+  }
+
+  .table-play-label {
+    font-size: 0.74rem;
+  }
+
+  .player-zone {
+    gap: 7px;
+    padding-top: 2px;
+  }
+
+  .selection-pill {
+    font-size: 0.78rem;
+    min-height: 28px;
+    padding: 4px 12px;
+  }
+
+  .coach-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 12, 9, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 45;
+  }
+
+  .coach-backdrop[hidden] {
+    display: none !important;
   }
 
   /* Coach becomes a clean bottom drawer on mobile */
@@ -339,7 +452,8 @@
     right: 0;
     bottom: 0;
     top: auto;
-    max-height: 76dvh;
+    max-height: 78dvh;
+    padding-bottom: env(safe-area-inset-bottom);
     border-left: none;
     border-top: 2px solid var(--surface-border-strong);
     border-radius: 20px 20px 0 0;
@@ -359,5 +473,49 @@
 
   .coach-close-mobile {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .action-bar {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  #btn-play {
+    grid-column: span 8;
+    min-height: 44px;
+    font-size: 0.92rem;
+    padding: 8px 12px;
+  }
+
+  #btn-pass {
+    grid-column: span 4;
+    min-height: 44px;
+    font-size: 0.9rem;
+    padding: 8px 10px;
+  }
+
+  #btn-clear {
+    grid-column: span 3;
+    min-height: 38px;
+    padding: 6px 6px;
+    font-size: 0.78rem;
+  }
+
+  #btn-sort {
+    grid-column: span 4;
+    min-height: 38px;
+    padding: 6px 6px;
+    font-size: 0.78rem;
+  }
+
+  #btn-coach-inline {
+    grid-column: span 5;
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 0.78rem;
   }
 }
