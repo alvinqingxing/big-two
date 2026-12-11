@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>404 · Page Not Found — 鋤大弟 · Big Two</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Inter', 'Segoe UI', 'PingFang HK', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif;
+      color: #f6f4ec;
+      background: radial-gradient(circle at 50% 30%, #14533e 0%, #0e3d2d 48%, #072219 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: min(440px, 100%);
+      background: rgba(12, 44, 33, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .code {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f4d87c;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 24px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #c5d6cc;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f4d87c 0%, #d4af37 100%);
+      color: #072219;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-home:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-home:focus-visible {
+      outline: 2px solid #f4d87c;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="brand-icon" src="/assets/icons/icon.svg" alt="Big Two" width="56" height="56" />
+    <p class="code">Error 404</p>
+    <h1>Card Not Found · 找不到頁面</h1>
+    <p>That page isn't on the table. Head back to the felt to deal a fresh hand of Big Two.</p>
+    <a class="btn-home" href="/">Back to Table · 返回牌桌</a>
+  </main>
+</body>
+</html>

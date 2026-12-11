@@ -1,0 +1,7 @@
+# Exclude local development, docs, and test files from Cloudflare Workers Static Assets
+.git
+.gitignore
+.DS_Store
+README.md
+serve.ps1
+tests
