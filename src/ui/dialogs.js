@@ -226,18 +226,20 @@ export function openRoundEndDialog(state, sessionScores, lang) {
 
   document.getElementById('round-end-body').innerHTML = `
     <div class="winner-banner">${winnerText}</div>
-    <table class="score-table">
-      <thead>
-        <tr>
-          <th>${t('dialogs.scoreHeaderPlayer', {}, lang)}</th>
-          <th class="num">${t('dialogs.scoreHeaderCards', {}, lang)}</th>
-          <th class="num">${t('dialogs.scoreHeaderMult', {}, lang)}</th>
-          <th class="num">${t('dialogs.scoreHeaderRound', {}, lang)}</th>
-          <th class="num">${t('dialogs.scoreHeaderTotal', {}, lang)}</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
+    <div class="score-table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>${t('dialogs.scoreHeaderPlayer', {}, lang)}</th>
+            <th class="num">${t('dialogs.scoreHeaderCards', {}, lang)}</th>
+            <th class="num">${t('dialogs.scoreHeaderMult', {}, lang)}</th>
+            <th class="num">${t('dialogs.scoreHeaderRound', {}, lang)}</th>
+            <th class="num">${t('dialogs.scoreHeaderTotal', {}, lang)}</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
   `;
 
   if (!dialog.open) dialog.showModal();

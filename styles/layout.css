@@ -312,23 +312,23 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    row-gap: 6px;
-    column-gap: 8px;
-    padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+    row-gap: 5px;
+    column-gap: 6px;
+    padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
   }
 
   .brand {
-    gap: 7px;
+    gap: 5px;
   }
 
   .brand-icon {
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
   }
 
   .brand-text h1 {
-    font-size: 0.92rem;
+    font-size: 0.84rem;
     white-space: nowrap;
   }
 
@@ -337,9 +337,11 @@
   }
 
   .topbar-meta {
-    justify-content: flex-end;
+    justify-content: flex-start;
+    margin-left: auto;
+    max-width: 100%;
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: 3px;
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
@@ -353,7 +355,7 @@
     grid-column: 1 / -1;
     justify-content: flex-start;
     flex-wrap: nowrap;
-    gap: 5px;
+    gap: 4px;
     width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -370,8 +372,8 @@
   }
 
   .table-arena {
-    padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
-    gap: 8px;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    gap: 5px;
     min-height: 0;
     flex: 1;
   }
@@ -389,7 +391,7 @@
   .mobile-opponents-bar {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    gap: 5px;
     position: relative;
     z-index: 2;
     min-width: 0;
@@ -403,33 +405,33 @@
   }
 
   .center-felt {
-    min-height: 132px;
-    padding: 10px 10px;
-    gap: 6px;
+    min-height: 106px;
+    padding: 8px 10px;
+    gap: 4px;
     border-radius: 16px;
     min-width: 0;
     width: 100%;
   }
 
   .table-status-banner {
-    font-size: 0.8rem;
-    padding: 5px 11px;
+    font-size: 0.78rem;
+    padding: 4px 10px;
     border-radius: 12px;
   }
 
   .table-play-label {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
   }
 
   .player-zone {
-    gap: 7px;
-    padding-top: 2px;
+    gap: 5px;
+    padding-top: 0;
   }
 
   .selection-pill {
-    font-size: 0.78rem;
-    min-height: 28px;
-    padding: 4px 12px;
+    font-size: 0.76rem;
+    min-height: 26px;
+    padding: 3px 11px;
   }
 
   .coach-backdrop {
@@ -480,42 +482,42 @@
   .action-bar {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 6px;
+    gap: 5px;
     width: 100%;
   }
 
   #btn-play {
     grid-column: span 8;
-    min-height: 44px;
-    font-size: 0.92rem;
-    padding: 8px 12px;
+    min-height: 40px;
+    font-size: 0.9rem;
+    padding: 7px 10px;
   }
 
   #btn-pass {
     grid-column: span 4;
-    min-height: 44px;
-    font-size: 0.9rem;
-    padding: 8px 10px;
+    min-height: 40px;
+    font-size: 0.88rem;
+    padding: 7px 8px;
   }
 
   #btn-clear {
     grid-column: span 3;
-    min-height: 38px;
-    padding: 6px 6px;
-    font-size: 0.78rem;
+    min-height: 36px;
+    padding: 5px 4px;
+    font-size: 0.76rem;
   }
 
   #btn-sort {
     grid-column: span 4;
-    min-height: 38px;
-    padding: 6px 6px;
-    font-size: 0.78rem;
+    min-height: 36px;
+    padding: 5px 4px;
+    font-size: 0.76rem;
   }
 
   #btn-coach-inline {
     grid-column: span 5;
-    min-height: 38px;
-    padding: 6px 8px;
-    font-size: 0.78rem;
+    min-height: 36px;
+    padding: 5px 6px;
+    font-size: 0.76rem;
   }
 }

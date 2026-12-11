@@ -293,15 +293,15 @@ body.four-color .inline-card-chip[data-suit='C'] {
   }
 
   .hand-tray {
-    padding: 14px 2px 4px;
-    min-height: calc(var(--card-h) + 18px);
+    padding: 12px 2px 2px;
+    min-height: calc(var(--card-h) + 14px);
     overflow: visible;
   }
 
   .hand-cards {
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
     width: 100%;
     padding: 0;
   }
