@@ -1,5 +1,7 @@
 # 鋤大弟 · Big Two (Web App & PWA)
 
+**Play live:** https://big-two.org/
+
 An offline-first **Progressive Web App (PWA)** for the classic Chinese climbing card game **鋤大弟 / 大老二 (Big Two)**. Play 1-vs-3 against computer opponents with an interactive **Round Coach** that explains your legal options on every turn and suggests what to play and why.
 
 Built with zero-dependency **vanilla HTML5, CSS3, and ES Modules** — no build step or package installation required.
@@ -90,6 +92,9 @@ The browser-based test suite (`tests/engine.test.js`) verifies:
 ```text
 big-two/
 ├── index.html                  # App shell, tabletop layout, Coach sidebar, native <dialog> modals
+├── 404.html                    # Custom 404 page
+├── _headers                    # Cloudflare security headers (CSP, COOP, cache control)
+├── .assetsignore               # Excludes dev/test files from Cloudflare static asset deploys
 ├── manifest.webmanifest        # PWA web app manifest
 ├── sw.js                       # Offline-first Service Worker
 ├── serve.ps1                   # Zero-dependency PowerShell static dev server
