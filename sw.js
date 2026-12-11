@@ -1,4 +1,4 @@
-const CACHE_NAME = 'big-two-hk-v1';
+const CACHE_NAME = 'big-two-hk-v2';
 
 const APP_SHELL = [
   './',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   './styles/cards.css',
   './styles/components.css',
   './src/main.js',
+  './src/engine/rulesets.js',
   './src/engine/cards.js',
   './src/engine/hands.js',
   './src/engine/legalMoves.js',

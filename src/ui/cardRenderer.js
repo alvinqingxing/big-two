@@ -8,13 +8,23 @@ import { t } from '../i18n/index.js';
 /**
  * Create a full playing card element (interactive `<button>` in human hand, or static `<div>` on table).
  */
-export function createCardElement(card, { interactive = false, selected = false, highlighted = false, onToggle = null, lang = 'en' } = {}) {
+export function createCardElement(
+  card,
+  {
+    interactive = false,
+    selected = false,
+    highlighted = false,
+    starterCardId = THREE_OF_DIAMONDS_ID,
+    onToggle = null,
+    lang = 'en',
+  } = {}
+) {
   const el = document.createElement(interactive ? 'button' : 'div');
   el.className = 'playing-card';
   el.dataset.cardId = card.id;
   el.dataset.suit = card.suit;
 
-  if (card.id === THREE_OF_DIAMONDS_ID) {
+  if (card.id === starterCardId) {
     el.classList.add('is-starter');
   }
   if (selected) {

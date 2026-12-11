@@ -3,6 +3,7 @@
  */
 
 import { formatCards } from './engine/cards.js';
+import { DEFAULT_RULESET_ID, getRuleset } from './engine/rulesets.js';
 import { createGameState, applyPlay, applyPass } from './engine/gameState.js';
 import { chooseBotMove } from './ai/botPlayer.js';
 import { buildCoachAdvice } from './hints/coach.js';
@@ -26,6 +27,7 @@ import {
 const STORAGE_KEY = 'big-two-hk-prefs-v1';
 
 const DEFAULT_PREFS = {
+  ruleset: DEFAULT_RULESET_ID,
   lang: 'en',
   hintMode: 'always', // 'always' | 'demand' | 'off'
   difficulty: 'standard', // 'beginner' | 'standard' | 'expert'
@@ -90,8 +92,17 @@ function applyVisualPrefs() {
 
 function renderStaticChrome() {
   const lang = getLang();
+  const rs = getRuleset(prefs.ruleset);
   document.getElementById('app-title').textContent = t('app.title', {}, lang);
-  document.getElementById('app-subtitle').textContent = t('app.subtitle', {}, lang);
+  document.getElementById('app-subtitle').textContent = t(
+    'app.subtitle',
+    { ruleset: t(`rulesets.${rs.id}.name`, {}, lang) },
+    lang
+  );
+  const rulesetPill = document.getElementById('btn-ruleset-pill');
+  rulesetPill.textContent = `${t(`rulesets.${rs.id}.short`, {}, lang)} ▾`;
+  rulesetPill.title = t('app.rulesetBtnTitle', {}, lang);
+
   document.getElementById('btn-lang').textContent = t('app.langSwitch', {}, lang);
   document.getElementById('btn-rules').textContent = t('app.rules', {}, lang);
   document.getElementById('btn-settings').textContent = t('app.settings', {}, lang);
@@ -258,7 +269,7 @@ function startNewMatch(incrementCounter = false) {
     prefs.matchNumber = (prefs.matchNumber || 1) + 1;
     savePrefs(prefs);
   }
-  gameState = createGameState();
+  gameState = createGameState({ ruleset: prefs.ruleset });
   selectedCardIds = new Set();
   highlightedCardIds = new Set();
   hintRevealedThisTurn = false;
@@ -326,9 +337,14 @@ function toggleCoachVisibility() {
 }
 
 function updatePrefs(patch) {
+  const rulesetChanged = patch.ruleset && patch.ruleset !== prefs.ruleset;
   prefs = { ...prefs, ...patch };
   savePrefs(prefs);
   applyVisualPrefs();
+  if (rulesetChanged) {
+    startNewMatch(false);
+    return;
+  }
   recomputeAdviceIfHumanTurn();
   renderAll();
 }
@@ -358,8 +374,12 @@ function wireControls() {
     updatePrefs({ lang: prefs.lang === 'en' ? 'zh-HK' : 'en' });
   });
 
+  document.getElementById('btn-ruleset-pill').addEventListener('click', () => {
+    openSettingsDialog(prefs, getLang(), updatePrefs);
+  });
+
   document.getElementById('btn-rules').addEventListener('click', () => {
-    openRulesDialog(getLang());
+    openRulesDialog(prefs.ruleset, getLang());
   });
 
   document.getElementById('btn-settings').addEventListener('click', () => {

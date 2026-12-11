@@ -1,9 +1,10 @@
 /**
- * Tabletop Renderer: opponent seats (desktop + mobile), center trick stage,
+ * Tabletop Renderer (ruleset-aware): opponent seats (desktop + mobile), center trick stage,
  * human fanned hand, live selection validation pill, and action buttons.
  */
 
 import { sortCardsByRank, sortCardsBySuit, formatCards } from '../engine/cards.js';
+import { getRuleset } from '../engine/rulesets.js';
 import { classifyHand, canBeat } from '../engine/hands.js';
 import { t, handTypeName, playerName } from '../i18n/index.js';
 import { createCardElement } from './cardRenderer.js';
@@ -79,6 +80,8 @@ export function renderTable({
   trickClearedBanner,
   onToggleCard,
 }) {
+  const rs = getRuleset(state.rulesetId);
+
   // Header pills
   document.getElementById('match-pill').textContent = t('app.matchLabel', { n: matchNumber }, lang);
   document.getElementById('trick-pill').textContent = t('app.roundLabel', { n: state.trickNumber }, lang);
@@ -97,7 +100,7 @@ export function renderTable({
     container.appendChild(buildDesktopOpponentCard(player, isActive, lang));
   }
 
-  // Mobile compact opponents bar (West, North, East left-to-right)
+  // Mobile compact opponents bar (West, North, East)
   const mobileBar = document.getElementById('mobile-opponents-bar');
   mobileBar.innerHTML = '';
   for (const idx of [3, 2, 1]) {
@@ -112,6 +115,9 @@ export function renderTable({
   const stage = document.getElementById('trick-cards-stage');
   stage.innerHTML = '';
 
+  const leadPromptKey = rs.allowTriples ? 'controls.tableControlTriples' : 'controls.tableControl';
+  const openingText = t('controls.openingLead', { starter: rs.startingCardSymbol }, lang);
+
   if (state.winner !== null) {
     const winText =
       state.winner === 0
@@ -122,9 +128,9 @@ export function renderTable({
     statusBanner.textContent = trickClearedBanner;
   } else if (state.currentPlayer === 0) {
     if (state.isFirstTurn) {
-      statusBanner.textContent = t('controls.openingLead', {}, lang);
+      statusBanner.textContent = openingText;
     } else if (!state.tableHand) {
-      statusBanner.textContent = t('controls.tableControl', {}, lang);
+      statusBanner.textContent = t(leadPromptKey, {}, lang);
     } else {
       statusBanner.textContent = t(
         'controls.beatToPlay',
@@ -149,23 +155,23 @@ export function renderTable({
     const group = document.createElement('div');
     group.className = 'table-cards-group';
     for (const card of state.tableHand.cards) {
-      group.appendChild(createCardElement(card, { interactive: false, lang }));
+      group.appendChild(
+        createCardElement(card, { interactive: false, starterCardId: rs.startingCardId, lang })
+      );
     }
     stage.appendChild(group);
   } else {
     playLabel.textContent = t('controls.emptyTable', {}, lang);
     const empty = document.createElement('div');
     empty.className = 'trick-empty-hint';
-    empty.textContent = state.isFirstTurn
-      ? t('controls.openingLead', {}, lang)
-      : t('controls.tableControl', {}, lang);
+    empty.textContent = state.isFirstTurn ? openingText : t(leadPromptKey, {}, lang);
     stage.appendChild(empty);
   }
 
-  // Human hand (South, player 0)
+  // Human hand (South, player 0) sorted under active ruleset!
   const human = state.players[0];
   const sortedHand =
-    sortBy === 'suit' ? sortCardsBySuit(human.hand) : sortCardsByRank(human.hand);
+    sortBy === 'suit' ? sortCardsBySuit(human.hand, rs) : sortCardsByRank(human.hand, rs);
   const handContainer = document.getElementById('human-hand');
   handContainer.innerHTML = '';
 
@@ -177,6 +183,7 @@ export function renderTable({
         interactive: true,
         selected: isSelected,
         highlighted: isHighlighted,
+        starterCardId: rs.startingCardId,
         onToggle: onToggleCard,
         lang,
       })
@@ -190,18 +197,23 @@ export function renderTable({
   pill.className = 'selection-pill';
 
   let canPlaySelected = false;
+  const selectPromptKey = rs.allowTriples ? 'controls.selectPromptTriples' : 'controls.selectPrompt';
 
   if (selectedCards.length === 0) {
     pill.textContent = isHumanTurn
-      ? t('controls.selectPrompt', {}, lang)
+      ? t(selectPromptKey, {}, lang)
       : t('controls.waitTurn', { player: playerName(state.currentPlayer, lang) }, lang);
   } else {
-    const classified = classifyHand(selectedCards);
-    const check = canBeat(classified, state.tableHand, state.isFirstTurn);
+    const classified = classifyHand(selectedCards, rs);
+    const check = canBeat(classified, state.tableHand, state.isFirstTurn, rs);
     if (check.ok) {
       canPlaySelected = isHumanTurn;
       pill.classList.add('is-valid');
-      const key = state.tableHand ? 'validation.validBeats' : 'validation.valid';
+      const key = check.isBombPlay
+        ? 'validation.validBomb'
+        : state.tableHand
+        ? 'validation.validBeats'
+        : 'validation.valid';
       pill.textContent = `✓ ${t(
         key,
         {
@@ -212,11 +224,15 @@ export function renderTable({
       )}`;
     } else {
       pill.classList.add('is-invalid');
-      const reasonKey = `validation.${check.reason}`;
+      const reasonKey =
+        check.reason === 'COUNT_MISMATCH' && rs.allowBombs
+          ? 'validation.COUNT_MISMATCH_BOMBS'
+          : `validation.${check.reason}`;
       pill.textContent = `✗ ${t(
         reasonKey,
         {
           n: check.requiredCount || '',
+          starter: rs.startingCardSymbol,
           hand: classified ? handTypeName(classified.type, lang) : '',
         },
         lang

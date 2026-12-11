@@ -1,14 +1,11 @@
 /**
- * Pure Hong Kong Big Two game state machine.
+ * Pure ruleset-aware Big Two game state machine.
  * Seat order (counter-clockwise, classic Chinese card table):
  *   0: South (Human) -> 1: East (Keung) -> 2: North (Jenny) -> 3: West (Ming) -> 0
  */
 
-import {
-  THREE_OF_DIAMONDS_ID,
-  dealHands,
-  sortCardsByRank,
-} from './cards.js';
+import { dealHands, sortCardsByRank } from './cards.js';
+import { DEFAULT_RULESET_ID, getRuleset } from './rulesets.js';
 import { classifyHand, canBeat } from './hands.js';
 
 export const PLAYER_CONFIGS = Object.freeze([
@@ -39,20 +36,29 @@ export function calculateHongKongPenalty(remainingCount) {
 }
 
 /**
- * Create a new game state, dealing 4 hands and setting the holder of 3♦ as starting player.
+ * Create a new game state under the chosen ruleset, setting the holder of
+ * `ruleset.startingCardId` (3♦ or 3♣) as the opening player.
  */
-export function createGameState({ rng = Math.random, hands = null } = {}) {
-  const dealtHands = hands ? hands.map((h) => sortCardsByRank(h)) : dealHands(rng);
+export function createGameState({
+  rng = Math.random,
+  hands = null,
+  ruleset = DEFAULT_RULESET_ID,
+} = {}) {
+  const rs = getRuleset(ruleset);
+  const dealtHands = hands
+    ? hands.map((h) => sortCardsByRank(h, rs))
+    : dealHands(rng, rs);
 
   let startingPlayer = 0;
   for (let i = 0; i < 4; i++) {
-    if (dealtHands[i].some((c) => c.id === THREE_OF_DIAMONDS_ID)) {
+    if (dealtHands[i].some((c) => c.id === rs.startingCardId)) {
       startingPlayer = i;
       break;
     }
   }
 
   return {
+    rulesetId: rs.id,
     players: PLAYER_CONFIGS.map((cfg, i) => ({
       ...cfg,
       hand: dealtHands[i],
@@ -75,8 +81,7 @@ export function createGameState({ rng = Math.random, hands = null } = {}) {
 }
 
 /**
- * Validate and apply a card play by the current player.
- * Returns `{ ok: true, state, playedHand }` or `{ ok: false, reason, requiredCount? }`.
+ * Validate and apply a card play by the current player using `state.rulesetId`.
  */
 export function applyPlay(state, playerId, cards) {
   if (state.winner !== null) {
@@ -86,14 +91,15 @@ export function applyPlay(state, playerId, cards) {
     return { ok: false, reason: 'NOT_YOUR_TURN' };
   }
 
+  const rs = getRuleset(state.rulesetId);
   const player = state.players[playerId];
   const handIds = new Set(player.hand.map((c) => c.id));
   if (!Array.isArray(cards) || cards.length === 0 || !cards.every((c) => handIds.has(c.id))) {
     return { ok: false, reason: 'CARDS_NOT_IN_HAND' };
   }
 
-  const classified = classifyHand(cards);
-  const check = canBeat(classified, state.tableHand, state.isFirstTurn);
+  const classified = classifyHand(cards, rs);
+  const check = canBeat(classified, state.tableHand, state.isFirstTurn, rs);
   if (!check.ok) {
     return check;
   }
@@ -121,6 +127,7 @@ export function applyPlay(state, playerId, cards) {
       playerId,
       type: 'PLAY',
       hand: classified,
+      isBombPlay: Boolean(check.isBombPlay),
     },
   ];
 
@@ -161,12 +168,11 @@ export function applyPlay(state, playerId, cards) {
     roundScores,
   };
 
-  return { ok: true, state: nextState, playedHand: classified };
+  return { ok: true, state: nextState, playedHand: classified, isBombPlay: Boolean(check.isBombPlay) };
 }
 
 /**
  * Validate and apply a PASS action by the current player.
- * Returns `{ ok: true, state, trickCleared: boolean }` or `{ ok: false, reason }`.
  */
 export function applyPass(state, playerId) {
   if (state.winner !== null) {

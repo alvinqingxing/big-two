@@ -85,13 +85,89 @@
   border-radius: 999px;
 }
 
+.meta-pill-btn {
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.42);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.meta-pill-btn:hover {
+  background: rgba(212, 175, 55, 0.26);
+  border-color: var(--gold-bright);
+}
+
+/* Ruleset Selector Cards inside Settings Dialog */
+.ruleset-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ruleset-picker-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.ruleset-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(6, 22, 16, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ruleset-option-card:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  background: rgba(14, 48, 36, 0.7);
+}
+
+.ruleset-option-card.is-selected {
+  border-color: var(--gold-bright);
+  background: rgba(20, 88, 60, 0.42);
+  box-shadow: 0 0 0 1px rgba(244, 216, 124, 0.35);
+}
+
+.ruleset-option-card input[type='radio'] {
+  margin-top: 3px;
+  accent-color: var(--gold-main);
+  flex-shrink: 0;
+}
+
+.ruleset-option-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ruleset-option-summary {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.ruleset-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
 /* Opponent Seat Cards */
 .opponent-card {
   background: var(--surface-glass);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-md);
-  padding: 10px 14px;
-  min-width: 132px;
+  padding: 10px 10px;
+  min-width: 120px;
+  max-width: 100%;
   text-align: center;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   position: relative;

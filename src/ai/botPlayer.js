@@ -1,11 +1,8 @@
 /**
- * 3 Computer Opponents for Hong Kong Big Two.
- * Personas:
- * - East (Keung / 阿強): Tactical Blocker — aggressive control & strict endgame blocking
- * - North (Jenny / 阿珍): Combo Hunter — prioritizes forming and keeping 5-card combos & pairs
- * - West (Ming / 阿明): Balanced — steady, disciplined card conservation
+ * 3 Computer Opponents for Big Two (ruleset-aware).
  */
 
+import { getRuleset } from '../engine/rulesets.js';
 import { generateLegalMoves } from '../engine/legalMoves.js';
 import {
   analyzeHandStructure,
@@ -24,8 +21,9 @@ const PERSONA_WEIGHTS = {
  * Decide a bot's action: `{ type: 'PLAY', cards, hand }` or `{ type: 'PASS' }`.
  */
 export function chooseBotMove(state, playerId, { difficulty = 'standard', rng = Math.random } = {}) {
+  const rs = getRuleset(state.rulesetId);
   const player = state.players[playerId];
-  const legal = generateLegalMoves(player.hand, state.tableHand, state.isFirstTurn);
+  const legal = generateLegalMoves(player.hand, state.tableHand, state.isFirstTurn, rs);
 
   if (legal.all.length === 0) {
     return { type: 'PASS' };
@@ -47,7 +45,7 @@ export function chooseBotMove(state, playerId, { difficulty = 'standard', rng = 
         }
       : baseWeights;
 
-  const baseStructure = analyzeHandStructure(player.hand);
+  const baseStructure = analyzeHandStructure(player.hand, rs);
   const opponentInfo = inspectOpponents(state, playerId);
 
   const scored = legal.all.map((move) =>
@@ -57,9 +55,11 @@ export function chooseBotMove(state, playerId, { difficulty = 'standard', rng = 
 
   const best = scored[0];
 
-  // Beginner mode occasionally picks a slightly suboptimal legal play for variety
   if (difficulty === 'beginner' && scored.length > 1 && best.score < 5000 && rng() < 0.28) {
-    const pickIdx = Math.min(scored.length - 1, 1 + Math.floor(rng() * Math.min(3, scored.length - 1)));
+    const pickIdx = Math.min(
+      scored.length - 1,
+      1 + Math.floor(rng() * Math.min(3, scored.length - 1))
+    );
     const candidate = scored[pickIdx];
     if (legal.canPass && candidate.score < -35) {
       return { type: 'PASS' };

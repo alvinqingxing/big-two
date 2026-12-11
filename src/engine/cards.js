@@ -1,10 +1,11 @@
 /**
- * Card definitions, Hong Kong Big Two ordering, deck creation, and sorting.
+ * Card definitions, ruleset-aware ordering, deck creation, and sorting.
  *
- * Hong Kong Big Two order:
- * - Ranks: 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < Q < K < A < 2
- * - Suits: Diamonds (♦) < Clubs (♣) < Hearts (♥) < Spades (♠)
+ * Ranks: 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < Q < K < A < 2
+ * Suits: configurable per ruleset (HK/Intl: ♦ < ♣ < ♥ < ♠; Taiwan: ♣ < ♦ < ♥ < ♠)
  */
+
+import { RULESETS, getRuleset, getSuitRank, getCardValue } from './rulesets.js';
 
 export const RANKS = Object.freeze([
   '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A', '2',
@@ -26,11 +27,12 @@ export const SUIT_BY_ID = Object.freeze(
 );
 
 export const THREE_OF_DIAMONDS_ID = '3D';
+export const THREE_OF_CLUBS_ID = '3C';
 
 /**
  * Create a single immutable card object.
- * @param {string} rank - One of RANKS ('3'..'2')
- * @param {string} suitId - One of 'D', 'C', 'H', 'S'
+ * Note: `suitIndex` and `value` reflect default HK order; use `getSuitRank` / `getCardValue`
+ * from `rulesets.js` for ruleset-specific comparisons.
  */
 export function makeCard(rank, suitId) {
   const rankIndex = RANK_INDEX[rank];
@@ -62,13 +64,14 @@ export function parseCard(code) {
 }
 
 /**
- * Create a fresh standard 52-card deck in ascending Big Two order.
+ * Create a fresh standard 52-card deck in ascending order for the given ruleset.
  */
-export function createDeck() {
+export function createDeck(ruleset = RULESETS.hongkong) {
+  const rs = getRuleset(ruleset);
   const deck = [];
   for (const rank of RANKS) {
-    for (const suit of SUITS) {
-      deck.push(makeCard(rank, suit.id));
+    for (const suitId of rs.suitOrder) {
+      deck.push(makeCard(rank, suitId));
     }
   }
   return deck;
@@ -87,33 +90,36 @@ export function shuffleDeck(deck, rng = Math.random) {
 }
 
 /**
- * Sort cards ascending by Big Two rank, then suit (3♦ .. 2♠).
+ * Sort cards ascending by Big Two rank, then ruleset suit order.
  */
-export function sortCardsByRank(cards) {
-  return [...cards].sort((a, b) => a.value - b.value);
+export function sortCardsByRank(cards, ruleset = RULESETS.hongkong) {
+  const rs = getRuleset(ruleset);
+  return [...cards].sort((a, b) => getCardValue(a, rs) - getCardValue(b, rs));
 }
 
 /**
- * Sort cards ascending by suit (♦, ♣, ♥, ♠), then Big Two rank.
+ * Sort cards ascending by ruleset suit order, then Big Two rank.
  */
-export function sortCardsBySuit(cards) {
-  return [...cards].sort((a, b) =>
-    a.suitIndex !== b.suitIndex
-      ? a.suitIndex - b.suitIndex
-      : a.rankIndex - b.rankIndex
-  );
+export function sortCardsBySuit(cards, ruleset = RULESETS.hongkong) {
+  const rs = getRuleset(ruleset);
+  return [...cards].sort((a, b) => {
+    const sa = getSuitRank(a.suit, rs);
+    const sb = getSuitRank(b.suit, rs);
+    return sa !== sb ? sa - sb : a.rankIndex - b.rankIndex;
+  });
 }
 
 /**
- * Deal 4 hands of 13 cards each, sorted ascending by Big Two rank.
+ * Deal 4 hands of 13 cards each, sorted ascending by rank under the given ruleset.
  */
-export function dealHands(rng = Math.random) {
-  const deck = shuffleDeck(createDeck(), rng);
+export function dealHands(rng = Math.random, ruleset = RULESETS.hongkong) {
+  const rs = getRuleset(ruleset);
+  const deck = shuffleDeck(createDeck(rs), rng);
   return [
-    sortCardsByRank(deck.slice(0, 13)),
-    sortCardsByRank(deck.slice(13, 26)),
-    sortCardsByRank(deck.slice(26, 39)),
-    sortCardsByRank(deck.slice(39, 52)),
+    sortCardsByRank(deck.slice(0, 13), rs),
+    sortCardsByRank(deck.slice(13, 26), rs),
+    sortCardsByRank(deck.slice(26, 39), rs),
+    sortCardsByRank(deck.slice(39, 52), rs),
   ];
 }
 
@@ -136,4 +142,12 @@ export function formatCards(cards) {
  */
 export function containsThreeOfDiamonds(cards) {
   return cards.some((c) => c.id === THREE_OF_DIAMONDS_ID);
+}
+
+/**
+ * Check whether an array of cards contains the active ruleset's starting card (3♦ or 3♣).
+ */
+export function containsStartingCard(cards, ruleset = RULESETS.hongkong) {
+  const rs = getRuleset(ruleset);
+  return cards.some((c) => c.id === rs.startingCardId);
 }
