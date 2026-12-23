@@ -131,3 +131,9 @@ big-two/
     ├── runner.html             # Zero-dependency browser test runner
     └── engine.test.js          # Unit tests & 80-game multi-ruleset AI simulation
 ```
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

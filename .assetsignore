@@ -2,6 +2,7 @@
 .git
 .gitignore
 .DS_Store
+LICENSE
 README.md
 serve.ps1
 tests
