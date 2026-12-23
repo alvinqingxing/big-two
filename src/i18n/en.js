@@ -17,6 +17,7 @@ export default {
     roundLabel: 'Trick #{n}',
     matchLabel: 'Game #{n}',
     rulesetBtnTitle: 'Click to change ruleset',
+    footerPrefix: 'An app from',
   },
   rulesets: {
     hongkong: {

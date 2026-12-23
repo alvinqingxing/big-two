@@ -108,6 +108,10 @@ function renderStaticChrome() {
   document.getElementById('btn-settings').textContent = t('app.settings', {}, lang);
   document.getElementById('btn-new-game').textContent = t('app.newGame', {}, lang);
   document.getElementById('btn-install').textContent = t('app.install', {}, lang);
+  const footerPrefix = document.getElementById('footer-credit-prefix');
+  if (footerPrefix) {
+    footerPrefix.textContent = t('app.footerPrefix', {}, lang);
+  }
 
   const coachLabel = t('controls.hint', {}, lang);
   document.getElementById('btn-toggle-coach').textContent = `💡 ${coachLabel}`;

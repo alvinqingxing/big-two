@@ -91,7 +91,7 @@
   gap: 10px;
   position: relative;
   min-width: 0;
-  min-height: calc(100dvh - 58px);
+  min-height: calc(100dvh - 90px);
 }
 
 /* Subtle inner felt rail border */
@@ -242,7 +242,7 @@
   border-left: 1px solid var(--surface-border);
   display: flex;
   flex-direction: column;
-  max-height: calc(100dvh - 58px);
+  max-height: calc(100dvh - 90px);
   position: sticky;
   top: 58px;
   z-index: 20;
@@ -289,6 +289,37 @@
 /* Mobile Coach Toggle Floating/Inline */
 .coach-close-mobile {
   display: none;
+}
+
+/* Site Footer */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  background: rgba(6, 22, 16, 0.85);
+  border-top: 1px solid var(--surface-border);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.app-footer-text {
+  margin: 0;
+  text-align: center;
+}
+
+.app-footer-link {
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 216, 124, 0.35);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.app-footer-link:hover {
+  color: #fff0b3;
+  border-bottom-color: var(--gold-bright);
 }
 
 /* Tablet & Mobile Responsive Breakpoints */
@@ -372,10 +403,15 @@
   }
 
   .table-arena {
-    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    padding: 6px 8px 8px;
     gap: 5px;
     min-height: 0;
     flex: 1;
+  }
+
+  .app-footer {
+    padding: 5px 10px calc(5px + env(safe-area-inset-bottom));
+    font-size: 0.7rem;
   }
 
   .table-arena::before {

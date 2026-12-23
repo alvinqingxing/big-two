@@ -18,6 +18,7 @@ export default {
     roundLabel: '第 {n} 輪',
     matchLabel: '第 {n} 局',
     rulesetBtnTitle: '點擊切換遊戲規則',
+    footerPrefix: '來自',
   },
   rulesets: {
     hongkong: {

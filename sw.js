@@ -1,4 +1,4 @@
-const CACHE_NAME = 'big-two-hk-v5';
+const CACHE_NAME = 'big-two-hk-v6';
 
 const APP_SHELL = [
   './',
